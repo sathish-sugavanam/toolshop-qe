@@ -7,3 +7,4 @@ playwright-report
 docs/01_Use_Case_Understanding.md
 docs/02_Functional_Test_Cases.md
 docs/03_Bug_Report.md
+actions-runner/**
