@@ -1,0 +1,165 @@
+ID,Feature,Test description,Story or rule,Type,Priority,Layer,Automated,Status,Bug,Spec
+TC-001,Account,Verify a customer can add a product to favorites and sees it in My favorites,Brief: customer privacy,Positive,P2,UI,Yes,Pass,,tests/ui/account-and-site.spec.ts
+TC-002,Account,Verify the header shows the logged-in user's name,Brief: customer privacy,Positive,P2,UI,Yes,Fail,BUG-044,tests/ui/account-and-site.spec.ts
+TC-003,Account,Verify the profile shows first name and last name in the right fields,Brief: customer privacy,Positive,P2,UI,Yes,Fail,BUG-045,tests/ui/account-and-site.spec.ts
+TC-004,Account,Verify the profile shows the customer's real city,Brief: customer privacy,Positive,P2,UI,Yes,Fail,BUG-046,tests/ui/account-and-site.spec.ts
+TC-005,Account,Verify adding a product to favorites shows no error message,Brief: customer privacy,Negative,P1,UI,Yes,Fail,BUG-048,tests/ui/account-and-site.spec.ts
+TC-006,Admin functions,Verify an admin can create and delete a brand,Brief: admin-only actions,Positive,P2,API,Yes,Pass,,tests/api/admin-access.spec.ts
+TC-007,Admin functions,"Verify an admin can create, update and delete a product",Brief: admin-only actions,Positive,P2,API,Yes,Pass,,tests/api/admin-access.spec.ts
+TC-008,Admin functions,Verify an admin can read the sales report,Brief: admin-only actions,Positive,P2,API,Yes,Pass,,tests/api/admin-access.spec.ts
+TC-009,Admin functions,Verify creating a product with a missing required field returns 422,Brief: admin-only actions,Negative,P2,API,Yes,Pass,,tests/api/admin-access.spec.ts
+TC-010,Admin functions,Verify an anonymous caller cannot delete a brand,Brief: admin-only actions,Negative,P1,API,Yes,Fail,BUG-009,tests/api/admin-access.spec.ts
+TC-011,Admin functions,Verify an anonymous caller cannot create a brand,Brief: admin-only actions,Negative,P1,API,Yes,Fail,BUG-009,tests/api/admin-access.spec.ts
+TC-012,Admin functions,Verify a customer cannot delete a product,Brief: admin-only actions,Negative,P1,API,Yes,Fail,BUG-011,tests/api/admin-access.spec.ts
+TC-013,Admin functions,Verify a customer cannot change a product price,Brief: admin-only actions,Negative,P1,API,Yes,Fail,BUG-012,tests/api/admin-access.spec.ts
+TC-014,Admin functions,Verify a wrong-role delete returns 403 Forbidden (not 401 Unauthorized),Brief: admin-only actions,Negative,P3,API,Yes,Fail,BUG-013,tests/api/admin-access.spec.ts
+TC-015,Admin functions,Verify a customer cannot read sales reports,Brief: admin-only actions,Negative,P2,API,Yes,Fail,BUG-020,tests/api/admin-access.spec.ts
+TC-016,Admin functions,Verify an anonymous caller cannot read sales reports,Brief: admin-only actions,Negative,P2,API,Yes,Fail,BUG-020,tests/api/admin-access.spec.ts
+TC-017,Admin functions,Verify a product cannot be created with a negative price,Brief: admin-only actions,Negative,P2,API,Yes,Fail,BUG-034,tests/api/admin-access.spec.ts
+TC-018,Auth,Verify /users/me without a token returns 401,US3370 Login,Negative,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-019,Auth,Verify a refreshed token can be used to access the account,US3370 Login,Positive,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-020,Auth,Verify a registered customer can log in and receives a bearer token,US3370 Login,Positive,P1,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-021,Auth,Verify a tampered token is rejected,US3370 Login,Negative,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-022,Auth,Verify a token stops working after logout,US3370 Login,Positive,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-023,Auth,Verify an authenticated user can read their own profile via /users/me,US3370 Login,Positive,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-024,Auth,Verify change-password rejects a wrong current password,US3206 Password security,Negative,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-025,Auth,Verify change-password requires authentication,US3206 Password security,Positive,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-026,Auth,Verify login is rejected for an unknown email,US3370 Login,Negative,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-027,Auth,Verify login is rejected with 401 for a wrong password,US3370 Login,Negative,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-028,Auth,Verify login with an empty body is rejected,US3370 Login,Negative,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-029,Auth,"Verify the account is locked after 3 consecutive failed logins, even with the right password",US3370 Locked user,Positive,P2,API,Yes,Pass,,tests/api/auth.spec.ts
+TC-030,Auth,Verify the access token lifetime is reasonable (at most 24 hours),US3370 Locked user,Positive,P2,API,Yes,Fail,BUG-003,tests/api/auth.spec.ts
+TC-031,Auth,Verify an SQL injection payload in the email cannot log in as another user,US3370 Locked user,Negative,P1,API,Yes,Fail,BUG-008,tests/api/auth.spec.ts
+TC-032,Auth,"Verify forgot-password for an unknown email returns a handled response, not a 500 stack trace",US3206 Password security,Negative,P2,API,Yes,Fail,BUG-021,tests/api/auth.spec.ts
+TC-033,Auth,Verify forgot-password rejects a malformed email with 422,US3206 Password security,Positive,P2,API,Yes,Fail,BUG-021,tests/api/auth.spec.ts
+TC-034,Auth,Verify one failed login does not lock the account (lock only after 3 consecutive failures),US3370 Locked user,Negative,P1,API,Yes,Fail,BUG-022,tests/api/auth.spec.ts
+TC-035,Auth,Verify the new password works after a successful password change,US3206 Password security,Positive,P1,API,Yes,Fail,BUG-026,tests/api/auth.spec.ts
+TC-036,Cart,Verify the cart total equals unit price x quantity,Brief: totals and invoices,Positive,P2,UI,Yes,Pass,,tests/ui/shopping.spec.ts
+TC-037,Cart,Verify the plus button increases the quantity to 2,Brief: totals and invoices,Positive,P2,UI,Yes,Fail,BUG-047,tests/ui/shopping.spec.ts
+TC-038,Cart,Verify adding a product to the cart shows no error message,Brief: totals and invoices,Negative,P1,UI,Yes,Fail,BUG-048,tests/ui/shopping.spec.ts
+TC-039,Cart,Verify the cart line price equals unit price x quantity,Brief: totals and invoices,Positive,P1,UI,Yes,Fail,BUG-049,tests/ui/shopping.spec.ts
+TC-040,Cart,Verify more than 10 pieces of a product can be added to the cart,Brief: totals and invoices,Boundary,P2,UI,Yes,Fail,BUG-054,tests/ui/shopping.spec.ts
+TC-041,Catalog,Verify a page beyond the last page returns an empty list,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-042,Catalog,Verify a price range with no products returns an empty list,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-043,Catalog,Verify a single product can be fetched with its price,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-044,Catalog,Verify brands are listed,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-045,Catalog,"Verify fetching product id ""0"" returns 404","Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-046,Catalog,"Verify fetching product id ""99999"" returns 404","Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-047,Catalog,"Verify fetching product id ""abc"" returns 404","Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-048,Catalog,Verify page 2 returns different products than page 1,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-049,Catalog,Verify product images are listed,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-050,Catalog,Verify related products are returned for a product,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-051,Catalog,Verify search is case insensitive,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-052,Catalog,"Verify searching ""hammer"" returns only hammer products","Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-053,Catalog,Verify searching for a non-existing term returns no results,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-054,Catalog,Verify sorting by name ascending returns A to Z,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-055,Catalog,Verify sorting by name descending returns Z to A,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-056,Catalog,Verify sorting by price ascending returns lowest price first,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-057,Catalog,Verify sorting by price descending returns highest price first,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-058,Catalog,Verify the category tree is returned with sub categories,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-059,Catalog,Verify the price range filter only returns products inside the range (boundaries inclusive),"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-060,Catalog,Verify the product list returns the first page with pagination metadata,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-061,Catalog,Verify the rental filter only returns rental products,"Brief: search, sort, filter",Positive,P2,API,Yes,Pass,,tests/api/catalog.spec.ts
+TC-062,Catalog,Verify public product responses do not expose internal stock levels,"Brief: search, sort, filter",Negative,P3,API,Yes,Fail,BUG-019,tests/api/catalog.spec.ts
+TC-063,Catalog,Verify a search containing a quote does not cause a server error,"Brief: search, sort, filter",Negative,P2,API,Yes,Fail,BUG-032,tests/api/catalog.spec.ts
+TC-064,Catalog,"Verify searching for ""hammer"" shows only hammer products","Brief: search, sort, filter",Positive,P2,UI,Yes,Pass,,tests/ui/shopping.spec.ts
+TC-065,Catalog,Verify the search result count message matches the number of products the API returns,"Brief: search, sort, filter",Positive,P2,UI,Yes,Pass,,tests/ui/shopping.spec.ts
+TC-066,Catalog,Verify sorting by name A to Z orders the products alphabetically,"Brief: search, sort, filter",Positive,P2,UI,Yes,Fail,BUG-055,tests/ui/shopping.spec.ts
+TC-067,Catalog,Verify sorting by price low to high orders the products by ascending price,"Brief: search, sort, filter",Positive,P2,UI,Yes,Fail,BUG-055,tests/ui/shopping.spec.ts
+TC-068,Catalog,Verify the Home link in the main menu leads to the home page,"Brief: search, sort, filter",Positive,P2,UI,Yes,Fail,BUG-057,tests/ui/shopping.spec.ts
+TC-069,Catalog,Verify the Chainsaws category opens a product list instead of a 404 page,"Brief: search, sort, filter",Positive,P2,UI,Yes,Fail,BUG-058,tests/ui/shopping.spec.ts
+TC-070,Checkout (end to end),"Verify a guest can add a product, log in during checkout, pay by credit card and then see the order in My Invoices",US3411 Login in checkout,Positive,P1,UI,Yes,Pass,,tests/ui/checkout-e2e.spec.ts
+TC-071,Checkout (end to end),Verify a logged-in customer goes straight to the address step when proceeding to checkout (US3411 UC2),US3411 Login in checkout,Positive,P1,UI,Yes,Pass,,tests/ui/checkout-e2e.spec.ts
+TC-072,Checkout details,"Verify the address step prefills the postcode from the customer profile, not ""missing value""",US3411 Login in checkout,Negative,P1,UI,Yes,Fail,BUG-051,tests/ui/shopping.spec.ts
+TC-073,Checkout details,Verify the payment list only offers real payment methods,US3411 Login in checkout,Positive,P2,UI,Yes,Fail,BUG-052,tests/ui/shopping.spec.ts
+TC-074,Contact,Verify a .txt attachment is accepted,US6100 Contact upload,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-075,Contact,Verify a customer cannot list other people's messages (admin inbox),US3424 Contact form,Negative,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-076,Contact,Verify a guest can send a contact message,US3424 Contact form,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-077,Contact,Verify a message of 251 characters is rejected (boundary),US3424 Contact form,Boundary,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-078,Contact,Verify a message of exactly 250 characters is accepted (boundary),US3424 Contact form,Boundary,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-079,Contact,Verify an .exe attachment is rejected,US6100 Contact upload,Negative,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-080,Contact,Verify the message is mandatory,US3424 Contact form,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-081,Contact,Verify the subject is mandatory,US3424 Contact form,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-082,Contact,Verify an invalid email address is rejected,US3424 Contact form,Negative,P3,API,Yes,Fail,BUG-028,tests/api/favorites-contact.spec.ts
+TC-083,Contact,Verify a .jpg attachment is accepted,US6100 Contact upload,Positive,P2,API,Yes,Fail,BUG-029,tests/api/favorites-contact.spec.ts
+TC-084,Contact,Verify a .pdf attachment is accepted,US6100 Contact upload,Positive,P2,API,Yes,Fail,BUG-029,tests/api/favorites-contact.spec.ts
+TC-085,Contact,Verify an empty (0 KB) attachment is rejected,US6100 Contact upload,Negative,P3,API,Yes,Fail,BUG-030,tests/api/favorites-contact.spec.ts
+TC-086,Contact,Verify an attachment larger than 500 KB is rejected,US6100 Contact upload,Negative,P3,API,Yes,Fail,BUG-031,tests/api/favorites-contact.spec.ts
+TC-087,Favorites,Verify a customer can add a product to favorites and see it in their list,Feature list: Favorites,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-088,Favorites,Verify a customer can remove a favorite,Feature list: Favorites,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-089,Favorites,Verify adding the same product twice to favorites is rejected,Feature list: Favorites,Negative,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-090,Favorites,Verify favorites require authentication,Feature list: Favorites,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-091,Favorites,Verify a customer cannot read or delete another customer's favorite,Feature list: Favorites,Negative,P2,API,Yes,Fail,BUG-033,tests/api/favorites-contact.spec.ts
+TC-092,Invoices and checkout,Verify a customer sees their own invoice in the invoice list,US3411 Login in checkout,Positive,P1,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-093,Invoices and checkout,Verify an anonymous caller cannot create an invoice,US3411 Login in checkout,Negative,P1,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-094,Invoices and checkout,Verify an invoice can be created with correct line totals and is returned with an invoice number,US3411 Login in checkout,Positive,P1,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-095,Invoices and checkout,"Verify the invoice detail shows address, billing fields and line items",US3411 Login in checkout,Positive,P1,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-096,Invoices and checkout,Verify an anonymous caller cannot list invoices,US3411 Login in checkout,Negative,P1,API,Yes,Fail,BUG-006,tests/api/invoices.spec.ts
+TC-097,Invoices and checkout,Verify the invoice list contains only the caller's own invoices,US3411 Login in checkout,Positive,P1,API,Yes,Fail,BUG-006,tests/api/invoices.spec.ts
+TC-098,Invoices and checkout,Verify a customer cannot read another customer's invoice by id,US3411 Login in checkout,Negative,P1,API,Yes,Fail,BUG-007,tests/api/invoices.spec.ts
+TC-099,Invoices and checkout,Verify the server rejects an invoice whose unit price differs from the catalog price,US3411 Login in checkout,Positive,P1,API,Yes,Fail,BUG-014,tests/api/invoices.spec.ts
+TC-100,Invoices and checkout,Verify the server rejects an invoice whose total does not equal the sum of its lines,US3411 Login in checkout,Negative,P1,API,Yes,Fail,BUG-015,tests/api/invoices.spec.ts
+TC-101,Invoices and checkout,Verify an invoice line with a negative quantity is rejected,US3411 Login in checkout,Negative,P1,API,Yes,Fail,BUG-016,tests/api/invoices.spec.ts
+TC-102,Invoices and checkout,"Verify an invoice without items is rejected with 422, not a 500 stack trace",US3411 Login in checkout,Negative,P2,API,Yes,Fail,BUG-017,tests/api/invoices.spec.ts
+TC-103,Login,Verify a customer can log in and lands on My account,US3370 Login,Positive,P1,UI,Yes,Pass,,tests/ui/account-and-site.spec.ts
+TC-104,Login,Verify a wrong password keeps the user on the login screen with an error,US3370 Login,Negative,P2,UI,Yes,Pass,,tests/ui/account-and-site.spec.ts
+TC-105,Navigation and text,"Verify the main menu link is spelled ""Contact""",US3424 Contact form,Positive,P3,UI,Yes,Fail,BUG-040,tests/ui/account-and-site.spec.ts
+TC-106,Navigation and text,"Verify the sort control label reads ""Sort""",Feature list: navigation and text,Positive,P3,UI,Yes,Fail,BUG-040,tests/ui/account-and-site.spec.ts
+TC-107,Navigation and text,"Verify the search button reads ""Search""","Brief: search, sort, filter",Positive,P3,UI,Yes,Fail,BUG-040,tests/ui/account-and-site.spec.ts
+TC-108,Navigation and text,"Verify no category menu item shows the text ""UNDEFINED""",Feature list: navigation and text,Positive,P3,UI,Yes,Fail,BUG-043,tests/ui/account-and-site.spec.ts
+TC-109,Navigation and text,Verify the contact subject list only contains real subjects,Feature list: navigation and text,Positive,P3,UI,Yes,Fail,BUG-056,tests/ui/account-and-site.spec.ts
+TC-110,Navigation and text,Verify a guest can send a message through the contact form and sees a confirmation,Feature list: navigation and text,Positive,P1,UI,Yes,Fail,BUG-059,tests/ui/account-and-site.spec.ts
+TC-111,Payment check,"Verify payment method ""bank-transfer"" is accepted",US3207 Payment (basic methods),Positive,P2,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-112,Payment check,"Verify payment method ""buy-now-pay-later"" is accepted",US3207 Payment (basic methods),Positive,P2,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-113,Payment check,"Verify payment method ""cash-on-delivery"" is accepted",US3207 Payment (basic methods),Positive,P2,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-114,Payment check,"Verify payment method ""credit-card"" is accepted",US3207 Payment (basic methods),Positive,P2,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-115,Payment check,"Verify payment method ""gift-card"" is accepted",US3207 Payment (basic methods),Positive,P2,API,Yes,Pass,,tests/api/invoices.spec.ts
+TC-116,Payment check,Verify an unknown payment method is rejected,US3207 Payment (basic methods),Negative,P1,API,Yes,Fail,BUG-018,tests/api/invoices.spec.ts
+TC-117,Registration,Verify a customer can register with valid details,Brief: registration rules,Positive,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-118,Registration,Verify a duplicate email is rejected with 409,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-119,Registration,Verify a password of exactly 9 characters is accepted (boundary),Brief: registration rules,Boundary,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-120,Registration,Verify registration is rejected for a customer one day short of 18,Brief: registration rules,Boundary,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-121,Registration,Verify registration is rejected for a customer under 18,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-122,Registration,Verify registration is rejected for digits in first name,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-123,Registration,Verify registration is rejected for digits in last name,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-124,Registration,Verify registration is rejected with 422 when address is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-125,Registration,Verify registration is rejected with 422 when city is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-126,Registration,Verify registration is rejected with 422 when country is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-127,Registration,Verify registration is rejected with 422 when email is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-128,Registration,Verify registration is rejected with 422 when first_name is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-129,Registration,Verify registration is rejected with 422 when last_name is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-130,Registration,Verify registration is rejected with 422 when password is missing,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-131,Registration,Verify the registered user is returned without a role of admin,Brief: registration rules,Negative,P2,API,Yes,Pass,,tests/api/registration.spec.ts
+TC-132,Registration,Verify the registration response does not return the password hash,Brief: registration rules,Negative,P1,API,Yes,Fail,BUG-002,tests/api/registration.spec.ts
+TC-133,Registration,Verify a password shorter than 9 characters is rejected,Brief: registration rules,Boundary,P2,API,Yes,Fail,BUG-023,tests/api/registration.spec.ts
+TC-134,Registration,Verify an email without a valid format is rejected,Brief: registration rules,Negative,P2,API,Yes,Fail,BUG-023,tests/api/registration.spec.ts
+TC-135,Registration,Verify the duplicate-email error does not reveal a password hint,Brief: registration rules,Negative,P2,API,Yes,Fail,BUG-025,tests/api/registration.spec.ts
+TC-136,Registration,Verify registration accepts a customer who turns 18 today (boundary),Brief: registration rules,Boundary,P3,API,Yes,Fail,BUG-035,tests/api/registration.spec.ts
+TC-137,Registration,Verify registration is rejected with 422 when dob is missing,Brief: registration rules,Negative,P3,API,Yes,Fail,BUG-036,tests/api/registration.spec.ts
+TC-138,Registration,"Verify names with umlauts and apostrophes are accepted (O'Neil, Jürgen)",Brief: registration rules,Positive,P3,API,Yes,Fail,BUG-039,tests/api/registration.spec.ts
+TC-139,Security hygiene,Verify the status endpoint responds,Brief: security,Positive,P2,API,Yes,Pass,,tests/api/favorites-contact.spec.ts
+TC-140,Security hygiene,Verify application logs are not publicly readable,Brief: security,Negative,P2,API,Yes,Fail,BUG-001,tests/api/favorites-contact.spec.ts
+TC-141,Users,Verify a customer cannot update another customer (403),Brief: customer privacy,Negative,P2,API,Yes,Pass,,tests/api/users.spec.ts
+TC-142,Users,Verify a profile update is saved (visible when reading the user by id),Brief: customer privacy,Positive,P2,API,Yes,Pass,,tests/api/users.spec.ts
+TC-143,Users,Verify an anonymous caller cannot list users,Brief: customer privacy,Negative,P2,API,Yes,Pass,,tests/api/users.spec.ts
+TC-144,Users,Verify the admin can list users,Brief: customer privacy,Positive,P2,API,Yes,Pass,,tests/api/users.spec.ts
+TC-145,Users,Verify /users/me does not expose the password hash,Brief: customer privacy,Negative,P1,API,Yes,Fail,BUG-002,tests/api/users.spec.ts
+TC-146,Users,Verify the admin user list does not expose password hashes,Brief: customer privacy,Negative,P1,API,Yes,Fail,BUG-002,tests/api/users.spec.ts
+TC-147,Users,Verify a customer cannot read another customer's profile by id,Brief: customer privacy,Negative,P1,API,Yes,Fail,BUG-004,tests/api/users.spec.ts
+TC-148,Users,"Verify /users/me does not expose internal flags to the customer (enabled, failed_login_attempts)",Brief: customer privacy,Negative,P1,API,Yes,Fail,BUG-005,tests/api/users.spec.ts
+TC-149,Users,Verify a customer cannot list all users (admin only),Brief: customer privacy,Negative,P1,API,Yes,Fail,BUG-005,tests/api/users.spec.ts
+TC-150,Users,"Verify a customer deleting another user gets 403 Forbidden, not 401",Brief: customer privacy,Negative,P3,API,Yes,Fail,BUG-013,tests/api/users.spec.ts
+TC-151,Users,"Verify a changed password is stored hashed, not as the plain text the user typed",Brief: customer privacy,Negative,P1,API,Yes,Fail,BUG-026,tests/api/users.spec.ts
+TC-152,Users,Verify /users/me reflects a first name update immediately,Brief: customer privacy,Positive,P2,API,Yes,Fail,BUG-027,tests/api/users.spec.ts
+TC-153,Users,Verify /users/me reflects an address and city update immediately,Brief: customer privacy,Positive,P2,API,Yes,Fail,BUG-027,tests/api/users.spec.ts
+TC-154,Users,Verify an admin can search users by full email address,Brief: customer privacy,Positive,P3,API,Yes,Fail,BUG-038,tests/api/users.spec.ts
+TC-155,Checkout,Verify the whole checkout wizard can be completed with the keyboard only,Brief: accessibility,Positive,P2,Manual,No,Not run,,
+TC-156,Accessibility,"Verify login, checkout and quantity fields have labels a screen reader announces",Brief: accessibility,Positive,P2,Manual,No,Not run,,
+TC-157,Accessibility,Verify product images have alt text,Brief: accessibility,Positive,P2,Manual,No,Not run,,
+TC-158,Catalog,Verify the price range slider limits the list to the chosen minimum and maximum,"Brief: search, sort, filter",Positive,P2,Manual,No,Not run,,
+TC-159,Invoices,Verify an order confirmation email is received after checkout,Brief: checkout,Positive,P2,Manual,No,Not run (mail not reachable on hosted app),,
+TC-160,Language,Verify the Chinese UI language and Big5-HKSCS charset (US3203),US3203,Positive,P2,Manual,No,Not testable here (not deployed),,
+TC-161,Payment,Verify China Pay is selectable for users in China and pays via XBO-China-Pay-SD0923 (US3207),US3207,Positive,P2,Manual,No,Not testable here (not deployed),,
+TC-162,Registration,"Verify registration and login with a Google or GitHub account (US3288, US6110)",US3288 / US6110,Positive,P2,Manual,No,Not testable here (no social sign-in),,
+TC-163,Admin,Verify an admin can disable and enable a user and the user sees 'Account disabled' (US6120),US6120,Positive,P2,Manual,No,Not testable here (no UI or API toggle found),,
+TC-164,Security,Verify the vulnerable Auth library is replaced (US3490) and the ORM is upgraded (US5003),US3490 / US5003,Positive,P2,Manual,No,Not testable here (internal changes),,
