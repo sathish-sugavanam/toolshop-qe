@@ -139,7 +139,7 @@ def write_bugs_md():
     stops = [b for b in rk if b["stop"]]
     out = ["# Bug report", "",
            f"{len(B)} bugs logged ({len(stops)} showstoppers). Severity follows the brief: Critical = money, security, data breach, or customers cannot buy. "
-           "Showstopper = blocks release. Fix-first rank is the order I would fix them in.", "",
+           "Showstopper = blocks release. Fix-first rank is the order to fix them in.", "",
            "## Fix-first order", "",
            "1. **Money (BUG-014, 015, 016):** the client sets prices and totals. Direct revenue loss, trivial to exploit.",
            "2. **Authentication bypass (BUG-008):** SQL injection gives admin access, which makes every other control moot.",

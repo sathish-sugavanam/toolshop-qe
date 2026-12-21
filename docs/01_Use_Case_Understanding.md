@@ -4,9 +4,9 @@ title: "Toolshop: Use Case Understanding"
 
 ## What the app does
 
-Toolshop is an online shop for hand tools, power tools and rentals. Guests browse, search, filter and sort a catalog. Registered customers add items to a cart, check out with an address and a payment method, then see their invoices. They also manage a profile, favorites and contact messages. Admins manage products, brands, categories, users and reports.
+Toolshop is an online shop for hand tools, power tools and rentals. Guests browse, search, filter and sort a catalog. Registered customers add items to a cart, check out with an address and payment method, then view their invoices. They also manage a profile, favorites and contact messages. Admins manage products, brands, categories, users and reports.
 
-The system under test is the `api-with-bugs` build: Angular UI (hash routing) on a Laravel REST API (JWT auth, Swagger at `/api/documentation`), MariaDB, an email/PDF queue, hosted behind CloudFront. This build has planted defects, so the goal is to find and rank them, not only to confirm happy paths.
+The system under test is the `api-with-bugs` build: Angular UI (hash routing) on a Laravel REST API (JWT auth, Swagger at `/api/documentation`), MariaDB, an email/PDF queue, hosted behind CloudFront. This build has planted defects, so the goal is to find and rank them, not just to confirm happy paths.
 
 ## Components I reviewed
 
@@ -33,7 +33,7 @@ The system under test is the `api-with-bugs` build: Angular UI (hash routing) on
 2. **Broken access control.** Any customer can read other users and all invoices (even anonymous calls), list all users, and call admin-only product and brand actions. This is the biggest data-privacy and fraud exposure.
 3. **Credentials and tokens.** Passwords are shown in plain text or unsalted hash in API responses, tokens live about 180 days, login is open to SQL injection, and the app log file is public.
 4. **Account access.** One wrong password locks the user (rule says 3). A changed password does not work afterwards. Customers can be locked out of buying.
-5. **Checkout blockers.** Add to cart shows an error, the line total shows $0.00, the postcode is prefilled with "missing value", and the payment list has an error entry. Together they hurt conversion.
+5. **Checkout blockers.** Add to cart shows an error, the cart line price shows $00.00, the postcode is prefilled with "missing value", and the payment list has an error entry. Together they hurt conversion.
 
 ## Test approach
 
@@ -52,6 +52,6 @@ Tests assert behaviour users see (for example "a confirmation shows after paying
 
 - US3206 asks for MD5 hashing. MD5 is weak for passwords. I assumed the intent is "hashed, not plain text" and flag MD5 as a concern.
 - US3411 wants login inside checkout. Assumed it applies to the existing wizard login step.
-- The contact form says message of at least 50 characters, the API accepts shorter. Assumed the UI rule is the requirement.
+- The contact form requires a message of at least 50 characters. The API accepts shorter messages. Assumed the UI rule is the requirement.
 - Disable and enable user (US6120) has no UI or API toggle I could find. Assumed not deployed.
 - Tests only use freshly registered users. The seeded accounts are read-only. Stock used by UI purchases is restored after the run.

@@ -1,6 +1,6 @@
 import { test as base } from '@playwright/test';
 import { SEEDED } from '../data/accounts';
-import { Session, TempProduct, createTempProduct, createUser, deleteProduct, tokenFor } from '../api/client';
+import { Session, TempProduct, createTempProduct, createUser, tokenFor } from '../api/client';
 
 const API = `${process.env.BASE_URL ?? 'https://d24o8yvulo0n9g.cloudfront.net'}/api/`;
 
@@ -14,7 +14,7 @@ type Fixtures = {
 type WorkerFixtures = {
   adminToken: string;
   seededCustomerToken: string;
-  /** Admin-created throwaway product, removed after the worker finishes. */
+  /** Shared QE test product (created once, reused, never deleted). */
   testProduct: TempProduct;
 };
 
@@ -38,9 +38,7 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
   testProduct: [
     async ({ playwright, adminToken }, use) => {
       const ctx = await playwright.request.newContext({ baseURL: API });
-      const product = await createTempProduct(ctx, adminToken);
-      await use(product);
-      await deleteProduct(ctx, adminToken, product.id);
+      await use(await createTempProduct(ctx, adminToken));
       await ctx.dispose();
     },
     { scope: 'worker' },

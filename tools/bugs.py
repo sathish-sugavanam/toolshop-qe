@@ -16,7 +16,7 @@ def bug(id, title, area, sev, pri, stop, fix, steps, expected, actual, tests=Non
 # ---- Money ----
 bug("BUG-014", "Server accepts any unit price on an invoice", "API invoices", "Critical", "P1", True, 1,
     "1. Log in as a customer. 2. POST /invoices with product 1, quantity 2, unit_price 0.01, total 0.02.",
-    "422: price must match the catalog price (server decides prices).", "201 Created, invoice saved at 0.02.")
+    "422: price must match the catalog price (the server sets prices).", "201 Created, invoice saved at 0.02.")
 bug("BUG-015", "Invoice total is not checked against its lines", "API invoices", "Critical", "P1", True, 2,
     "1. POST /invoices with 2 x 20.00 lines and total 1.00.", "422: total must equal sum of price x quantity.", "201 Created with total 1.00.")
 bug("BUG-016", "Negative quantity accepted, stock can go negative", "API invoices", "Critical", "P1", True, 3,

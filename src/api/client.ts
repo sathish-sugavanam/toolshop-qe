@@ -65,9 +65,17 @@ export interface TempProduct {
   price: number;
 }
 
-/** Creates a throwaway product (admin) so purchase tests never consume stock of shared catalog items. */
+/**
+ * Returns the shared QE test product, creating it once if missing. Purchase tests use it so they never consume
+ * stock of real catalog items. It is never deleted: the API refuses (409) to delete a product that has invoices.
+ */
 export async function createTempProduct(api: APIRequestContext, adminToken: string): Promise<TempProduct> {
-  const name = `QE Temp Tool ${Math.random().toString(36).slice(2, 8)}`;
+  const found = await api.get('products/search?q=QE Shared Test Product');
+  if (found.ok()) {
+    const hit = (await found.json()).data?.find((p: { name: string }) => p.name === 'QE Shared Test Product');
+    if (hit) return { id: hit.id, name: hit.name, price: hit.price };
+  }
+  const name = 'QE Shared Test Product';
   const price = 20;
   const res = await api.post('products', {
     headers: bearer(adminToken),

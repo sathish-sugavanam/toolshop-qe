@@ -1,6 +1,6 @@
 # Bug report
 
-52 bugs logged (14 showstoppers). Severity follows the brief: Critical = money, security, data breach, or customers cannot buy. Showstopper = blocks release. Fix-first rank is the order I would fix them in.
+52 bugs logged (14 showstoppers). Severity follows the brief: Critical = money, security, data breach, or customers cannot buy. Showstopper = blocks release. Fix-first rank is the order to fix them in.
 
 ## Fix-first order
 
@@ -74,7 +74,7 @@
 Severity Critical, priority P1, showstopper: yes, fix-first rank 1.
 
 - Steps: 1. Log in as a customer. 2. POST /invoices with product 1, quantity 2, unit_price 0.01, total 0.02.
-- Expected: 422: price must match the catalog price (server decides prices).
+- Expected: 422: price must match the catalog price (the server sets prices).
 - Actual: 201 Created, invoice saved at 0.02.
 - Automated: BUG-014 (tag @known-bug, fails until fixed)
 
