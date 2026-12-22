@@ -9,3 +9,8 @@ docs/02_Functional_Test_Cases.md
 docs/03_Bug_Report.md
 actions-runner/**
 actions-runner-2/**
+
+freshcart/.venv/
+freshcart/.deepeval/
+freshcart/__pycache__/
+freshcart/*.log

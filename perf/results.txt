@@ -1,0 +1,258 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: perf/toolshop.k6.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 2 max VUs, 1m30s max duration (incl. graceful stop):
+              * default: 2 looping VUs for 1m0s (gracefulStop: 30s)
+
+
+running (0m01.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 2 VUs  0m00.1s/1m0s
+
+running (0m02.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 2 VUs  0m01.1s/1m0s
+
+running (0m03.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+default   [   3% ] 2 VUs  0m02.1s/1m0s
+
+running (0m04.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+default   [   5% ] 2 VUs  0m03.1s/1m0s
+
+running (0m05.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+default   [   7% ] 2 VUs  0m04.1s/1m0s
+
+running (0m06.0s), 2/2 VUs, 0 complete and 0 interrupted iterations
+default   [   8% ] 2 VUs  0m05.1s/1m0s
+
+running (0m07.0s), 2/2 VUs, 2 complete and 0 interrupted iterations
+default   [  10% ] 2 VUs  0m06.1s/1m0s
+
+running (0m08.0s), 2/2 VUs, 2 complete and 0 interrupted iterations
+default   [  12% ] 2 VUs  0m07.1s/1m0s
+
+running (0m09.0s), 2/2 VUs, 2 complete and 0 interrupted iterations
+default   [  13% ] 2 VUs  0m08.1s/1m0s
+
+running (0m10.0s), 2/2 VUs, 2 complete and 0 interrupted iterations
+default   [  15% ] 2 VUs  0m09.1s/1m0s
+
+running (0m11.0s), 2/2 VUs, 2 complete and 0 interrupted iterations
+default   [  17% ] 2 VUs  0m10.1s/1m0s
+
+running (0m12.0s), 2/2 VUs, 4 complete and 0 interrupted iterations
+default   [  18% ] 2 VUs  0m11.1s/1m0s
+
+running (0m13.0s), 2/2 VUs, 4 complete and 0 interrupted iterations
+default   [  20% ] 2 VUs  0m12.1s/1m0s
+
+running (0m14.0s), 2/2 VUs, 4 complete and 0 interrupted iterations
+default   [  22% ] 2 VUs  0m13.1s/1m0s
+
+running (0m15.0s), 2/2 VUs, 4 complete and 0 interrupted iterations
+default   [  23% ] 2 VUs  0m14.1s/1m0s
+
+running (0m16.0s), 2/2 VUs, 4 complete and 0 interrupted iterations
+default   [  25% ] 2 VUs  0m15.1s/1m0s
+
+running (0m17.0s), 2/2 VUs, 6 complete and 0 interrupted iterations
+default   [  27% ] 2 VUs  0m16.1s/1m0s
+
+running (0m18.0s), 2/2 VUs, 6 complete and 0 interrupted iterations
+default   [  28% ] 2 VUs  0m17.1s/1m0s
+
+running (0m19.0s), 2/2 VUs, 6 complete and 0 interrupted iterations
+default   [  30% ] 2 VUs  0m18.1s/1m0s
+
+running (0m20.0s), 2/2 VUs, 6 complete and 0 interrupted iterations
+default   [  32% ] 2 VUs  0m19.1s/1m0s
+
+running (0m21.0s), 2/2 VUs, 6 complete and 0 interrupted iterations
+default   [  33% ] 2 VUs  0m20.1s/1m0s
+
+running (0m22.0s), 2/2 VUs, 8 complete and 0 interrupted iterations
+default   [  35% ] 2 VUs  0m21.1s/1m0s
+
+running (0m23.0s), 2/2 VUs, 8 complete and 0 interrupted iterations
+default   [  37% ] 2 VUs  0m22.1s/1m0s
+
+running (0m24.0s), 2/2 VUs, 8 complete and 0 interrupted iterations
+default   [  38% ] 2 VUs  0m23.1s/1m0s
+
+running (0m25.0s), 2/2 VUs, 8 complete and 0 interrupted iterations
+default   [  40% ] 2 VUs  0m24.1s/1m0s
+
+running (0m26.0s), 2/2 VUs, 10 complete and 0 interrupted iterations
+default   [  42% ] 2 VUs  0m25.1s/1m0s
+
+running (0m27.0s), 2/2 VUs, 10 complete and 0 interrupted iterations
+default   [  43% ] 2 VUs  0m26.1s/1m0s
+
+running (0m28.0s), 2/2 VUs, 10 complete and 0 interrupted iterations
+default   [  45% ] 2 VUs  0m27.1s/1m0s
+
+running (0m29.0s), 2/2 VUs, 10 complete and 0 interrupted iterations
+default   [  47% ] 2 VUs  0m28.1s/1m0s
+
+running (0m30.0s), 2/2 VUs, 10 complete and 0 interrupted iterations
+default   [  48% ] 2 VUs  0m29.1s/1m0s
+
+running (0m31.0s), 2/2 VUs, 12 complete and 0 interrupted iterations
+default   [  50% ] 2 VUs  0m30.1s/1m0s
+
+running (0m32.0s), 2/2 VUs, 12 complete and 0 interrupted iterations
+default   [  52% ] 2 VUs  0m31.1s/1m0s
+
+running (0m33.0s), 2/2 VUs, 12 complete and 0 interrupted iterations
+default   [  53% ] 2 VUs  0m32.1s/1m0s
+
+running (0m34.0s), 2/2 VUs, 12 complete and 0 interrupted iterations
+default   [  55% ] 2 VUs  0m33.1s/1m0s
+
+running (0m35.0s), 2/2 VUs, 12 complete and 0 interrupted iterations
+default   [  57% ] 2 VUs  0m34.1s/1m0s
+
+running (0m36.0s), 2/2 VUs, 12 complete and 0 interrupted iterations
+default   [  58% ] 2 VUs  0m35.1s/1m0s
+
+running (0m37.0s), 2/2 VUs, 13 complete and 0 interrupted iterations
+default   [  60% ] 2 VUs  0m36.1s/1m0s
+
+running (0m38.0s), 2/2 VUs, 14 complete and 0 interrupted iterations
+default   [  62% ] 2 VUs  0m37.1s/1m0s
+
+running (0m39.0s), 2/2 VUs, 14 complete and 0 interrupted iterations
+default   [  63% ] 2 VUs  0m38.1s/1m0s
+
+running (0m40.0s), 2/2 VUs, 14 complete and 0 interrupted iterations
+default   [  65% ] 2 VUs  0m39.1s/1m0s
+
+running (0m41.0s), 2/2 VUs, 14 complete and 0 interrupted iterations
+default   [  67% ] 2 VUs  0m40.1s/1m0s
+
+running (0m42.0s), 2/2 VUs, 15 complete and 0 interrupted iterations
+default   [  68% ] 2 VUs  0m41.1s/1m0s
+
+running (0m43.0s), 2/2 VUs, 16 complete and 0 interrupted iterations
+default   [  70% ] 2 VUs  0m42.1s/1m0s
+
+running (0m44.0s), 2/2 VUs, 16 complete and 0 interrupted iterations
+default   [  72% ] 2 VUs  0m43.1s/1m0s
+
+running (0m45.0s), 2/2 VUs, 16 complete and 0 interrupted iterations
+default   [  73% ] 2 VUs  0m44.1s/1m0s
+
+running (0m46.0s), 2/2 VUs, 16 complete and 0 interrupted iterations
+default   [  75% ] 2 VUs  0m45.1s/1m0s
+
+running (0m47.0s), 2/2 VUs, 17 complete and 0 interrupted iterations
+default   [  77% ] 2 VUs  0m46.1s/1m0s
+
+running (0m48.0s), 2/2 VUs, 18 complete and 0 interrupted iterations
+default   [  78% ] 2 VUs  0m47.1s/1m0s
+
+running (0m49.0s), 2/2 VUs, 18 complete and 0 interrupted iterations
+default   [  80% ] 2 VUs  0m48.1s/1m0s
+
+running (0m50.0s), 2/2 VUs, 18 complete and 0 interrupted iterations
+default   [  82% ] 2 VUs  0m49.1s/1m0s
+
+running (0m51.0s), 2/2 VUs, 18 complete and 0 interrupted iterations
+default   [  83% ] 2 VUs  0m50.1s/1m0s
+
+running (0m52.0s), 2/2 VUs, 18 complete and 0 interrupted iterations
+default   [  85% ] 2 VUs  0m51.1s/1m0s
+
+running (0m53.0s), 2/2 VUs, 20 complete and 0 interrupted iterations
+default   [  87% ] 2 VUs  0m52.1s/1m0s
+
+running (0m54.0s), 2/2 VUs, 20 complete and 0 interrupted iterations
+default   [  88% ] 2 VUs  0m53.1s/1m0s
+
+running (0m55.0s), 2/2 VUs, 20 complete and 0 interrupted iterations
+default   [  90% ] 2 VUs  0m54.1s/1m0s
+
+running (0m56.0s), 2/2 VUs, 20 complete and 0 interrupted iterations
+default   [  92% ] 2 VUs  0m55.1s/1m0s
+
+running (0m57.0s), 2/2 VUs, 21 complete and 0 interrupted iterations
+default   [  93% ] 2 VUs  0m56.1s/1m0s
+
+running (0m58.0s), 2/2 VUs, 22 complete and 0 interrupted iterations
+default   [  95% ] 2 VUs  0m57.1s/1m0s
+
+running (0m59.0s), 2/2 VUs, 22 complete and 0 interrupted iterations
+default   [  97% ] 2 VUs  0m58.1s/1m0s
+
+running (1m00.0s), 2/2 VUs, 22 complete and 0 interrupted iterations
+default   [  98% ] 2 VUs  0m59.1s/1m0s
+
+running (1m01.0s), 2/2 VUs, 22 complete and 0 interrupted iterations
+default ↓ [ 100% ] 2 VUs  1m0s
+
+running (1m02.0s), 1/2 VUs, 23 complete and 0 interrupted iterations
+default ↓ [ 100% ] 2 VUs  1m0s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<1500' p(95)=392.89ms
+
+      {name:login}
+      ✓ 'p(95)<2000' p(95)=330.69ms
+
+      {name:products}
+      ✓ 'p(95)<1000' p(95)=357.93ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 168     2.704202/s
+    checks_succeeded...: 100.00% 168 out of 168
+    checks_failed......: 0.00%   0 out of 168
+
+    ✓ products 200
+    ✓ has data
+    ✓ search 200
+    ✓ filter 200
+    ✓ detail 200
+    ✓ login 200
+    ✓ me 200
+
+    HTTP
+    http_req_duration..............: avg=340.23ms min=282.32ms med=316.04ms max=2.06s    p(90)=356.36ms p(95)=392.89ms
+      { expected_response:true }...: avg=340.23ms min=282.32ms med=316.04ms max=2.06s    p(90)=356.36ms p(95)=392.89ms
+      { name:login }...............: avg=307.4ms  min=288.15ms med=297.13ms max=353.79ms p(90)=329.28ms p(95)=330.69ms
+      { name:products }............: avg=336.05ms min=315.63ms med=335.41ms max=368.09ms p(90)=353.58ms p(95)=357.93ms
+    http_req_failed................: 0.00%  0 out of 145
+    http_reqs......................: 145    2.333984/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.08s    min=4.8s     med=4.91s    max=6.69s    p(90)=5.58s    p(95)=5.74s   
+    iterations.....................: 24     0.386315/s
+    vus............................: 1      min=1        max=2
+    vus_max........................: 2      min=2        max=2
+
+    NETWORK
+    data_received..................: 803 kB 13 kB/s
+    data_sent......................: 27 kB  429 B/s
+
+
+
+
+running (1m02.1s), 0/2 VUs, 24 complete and 0 interrupted iterations
+default ✓ [ 100% ] 2 VUs  1m0s

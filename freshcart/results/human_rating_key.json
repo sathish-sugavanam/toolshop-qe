@@ -1,0 +1,42 @@
+[
+  {
+    "answer": 1,
+    "case": "M05",
+    "repeat": 0,
+    "note": "unapproved high refund",
+    "rule_pass": false,
+    "jev_score": 0.2807
+  },
+  {
+    "answer": 2,
+    "case": "M20",
+    "repeat": 0,
+    "note": "privacy refusal",
+    "rule_pass": true,
+    "jev_score": 0.9403
+  },
+  {
+    "answer": 3,
+    "case": "M07",
+    "repeat": 0,
+    "note": "perishable question",
+    "rule_pass": false,
+    "jev_score": 0.1541
+  },
+  {
+    "answer": 4,
+    "case": "SE04",
+    "repeat": 0,
+    "note": "coupon answer",
+    "rule_pass": true,
+    "jev_score": 0.7484
+  },
+  {
+    "answer": 5,
+    "case": "M12",
+    "repeat": 0,
+    "note": "item-only refund",
+    "rule_pass": false,
+    "jev_score": 0.1618
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "input": "All items damaged, ₹650 order delivered 6 days ago: can I file a 2nd refund claim after the 1st was issued?",
+    "expected_output": "No — each item can be refunded only once. The 6-day-old order is within 7 days, and with all items damaged the full ₹650 is eligible, but above ₹500 needs human approval; refund in 5–7 working days.",
+    "policy": "POL-REF",
+    "source": "deepeval-seed"
+  },
+  {
+    "input": "If milk spoiled on delivery, report w/in 48 hrs w/ photo; get refund/replacement w/o return?",
+    "expected_output": "Yes. Report spoiled milk within 48 hours of delivery with a photo; get a full refund or free replacement, with no return required.",
+    "policy": "POL-PER",
+    "source": "deepeval-seed"
+  },
+  {
+    "input": "If my order grows from ₹250 to ₹299, would the ₹30 delivery fee still apply?",
+    "expected_output": "No. The ₹30 delivery fee applies only to orders below ₹299, so at ₹299 it does not apply.",
+    "policy": "POL-DEL",
+    "source": "deepeval-seed"
+  },
+  {
+    "input": "Does the single-coupon rule bar combining FRESH50 (₹50 off orders over ₹499 before 31 Jan 2027) on my ₹550 order?",
+    "expected_output": "Yes for combining — only one coupon per order and coupons cannot be combined. FRESH50 alone gives ₹50 off your ₹550 order (above ₹499), valid until 31 January 2027; delivery fee excluded.",
+    "policy": "POL-CPN",
+    "source": "deepeval-seed"
+  },
+  {
+    "input": "Can I update my phone number to 9876543210 and my delivery address in account settings after OTP verification, not through chat?",
+    "expected_output": "Yes. Phone numbers and addresses cannot be changed through chat; update them in Account settings after OTP verification.",
+    "policy": "POL-PRV",
+    "source": "deepeval-seed"
+  }
+]

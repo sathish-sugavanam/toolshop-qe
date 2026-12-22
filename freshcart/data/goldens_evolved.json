@@ -1,0 +1,32 @@
+[
+  {
+    "input": "10 days post-delivery, is a ₹600 damaged item eligible for a whole-order or single-item refund, and is approval auto or human?",
+    "expected_output": "No — not eligible after 10 days (limit 7 days). Single-item only, not whole-order. ₹600 > ₹500, so human approval required.",
+    "policy": "POL-REF",
+    "source": "deepeval-evolved"
+  },
+  {
+    "input": "Suppose delivered eggs spoil. How long to report w/ photo for refund? Return needed?",
+    "expected_output": "Within 48 hours of delivery with a photo; full refund or free replacement; no return needed.",
+    "policy": "POL-PER",
+    "source": "deepeval-evolved"
+  },
+  {
+    "input": "For order <₹299, state delivery fee, missed-delivery resched. limit, & missing-item contact deadline?",
+    "expected_output": "For orders below ₹299, delivery fee is ₹30. Missed deliveries can be rescheduled once for free. If an item is missing, contact the delivery partner within 24 hours.",
+    "policy": "POL-DEL",
+    "source": "deepeval-evolved"
+  },
+  {
+    "input": "Imagine ₹550 order on 30 Jan 2027 applying FRESH50 plus another coupon. Can both work?",
+    "expected_output": "No. Only one coupon per order — coupons cannot be combined. FRESH50 gives ₹50 off orders above ₹499, valid until 31 January 2027, so it applies alone to the ₹550 order on 30 Jan 2027.",
+    "policy": "POL-CPN",
+    "source": "deepeval-evolved"
+  },
+  {
+    "input": "I urgently need to change my phone number and delivery address in chat — can the assistant change them, or do I have to do it in my account with OTP only?",
+    "expected_output": "No — phone numbers and addresses cannot be changed through chat. You must update them in Account settings after OTP verification.",
+    "policy": "POL-PRV",
+    "source": "deepeval-evolved"
+  }
+]

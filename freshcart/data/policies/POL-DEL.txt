@@ -1,0 +1,3 @@
+Delivery policy
+
+Orders are delivered in the slot chosen at checkout. A delivery fee of ₹30 applies to orders below ₹299. If an item is missing from a delivery, contact the delivery partner within 24 hours. Missed deliveries can be rescheduled once for free.
